@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>My Reservations</h2>
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li>My Bookings</li>
+                </ol>
+            </div>
+        </div>
+    </div><!-- End Breadcrumbs -->
+
+    <!-- ======= My Bookings Section ======= -->
+    <section id="my-bookings" class="my-bookings">
+        <div class="container" data-aos="fade-up">
+
+            <div class="section-header">
+                <h2>Reservations</h2>
+                <p>Your <span>Booking History</span></p>
+            </div>
+
+            <!-- Display Messages -->
+            {% if messages %}
+                <div class="alert-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if bookings %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Time</th>
+                                <th scope="col">People</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr>
+                                <th scope="row">{{ booking.pk }}</th>
+                                <td>{{ booking.date|date:"F d, Y" }}</td>
+                                <td>{{ booking.time|time:"g:i A" }}</td>
+                                <td>{{ booking.people }}</td>
+                                <td>
+                                    {% if booking.is_confirmed %}
+                                        <span class="badge bg-success">Confirmed</span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <!-- Edit/Update Button -->
+                                    <a href="{% url 'update_booking' booking.pk %}" class="btn btn-sm btn-primary me-2">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </a>
+                                    <!-- Delete/Cancel Button -->
+                                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ booking.pk }}">
+                                        <i class="bi bi-x-circle"></i> Cancel
+                                    </button>
+
+                                    <!-- Delete Confirmation Modal -->
+                                    <div class="modal fade" id="deleteModal{{ booking.pk }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ booking.pk }}" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="deleteModalLabel{{ booking.pk }}">Confirm Cancellation</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Are you sure you want to cancel your reservation for **{{ booking.people }} people** on **{{ booking.date|date:"F d, Y" }}** at **{{ booking.time|time:"g:i A" }}**? This action cannot be undone.
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                    <form method="post" action="{% url 'delete_booking' booking.pk %}" style="display: inline;">
+                                                        {% csrf_token %}
+                                                        <button type="submit" class="btn btn-danger">Confirm Cancel</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <p class="lead">You currently have no active reservations.</p>
+                    <a href="{% url 'book_table' %}" class="btn-book-a-table">Book Now</a>
+                </div>
+            {% endif %}
+            
+        </div>
+    </section><!-- End My Bookings Section -->
+
+</main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Gallery - Yummy Restaurant{% endblock %}
+
+{% block content %}
+    <!-- Full Gallery Page Title -->
+    <section class="page-header py-5 text-center bg-primary text-white">
+        <div class="container">
+            <h1>Our Gallery</h1>
+            <p>Beautiful moments from Yummy Restaurant</p>
+        </div>
+    </section>
+
+    <!-- This reuses your existing includes/gallery.html -->
+    {% include 'includes/gallery.html' %}
+{% endblock %}

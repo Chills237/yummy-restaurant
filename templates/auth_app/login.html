@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>User Login</h2>
+                <ol>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li>Login</li>
+                </ol>
+            </div>
+        </div>
+    </div><!-- End Breadcrumbs -->
+
+    <!-- ======= Authentication Section ======= -->
+    <section id="auth" class="auth">
+        <div class="container" data-aos="fade-up">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+
+                    <div class="section-header">
+                        <h2>Account</h2>
+                        <p>Sign In to <span>Your Yummy Account</span></p>
+                    </div>
+
+                    <!-- Display Messages (Success/Error/Info) -->
+                    {% if messages %}
+                        <div class="alert-container mb-4">
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    
+                    <form action="{% url 'login' %}" method="post" class="php-email-form">
+                        {% csrf_token %}
+                        
+                        <div class="row gy-4">
+                            <div class="col-lg-12">
+                                <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+                                {{ form.username }}
+                                {% for error in form.username.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-lg-12">
+                                <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+                                {{ form.password }}
+                                {% for error in form.password.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger mt-3">
+                                {% for error in form.non_field_errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <div class="text-center mt-4">
+                            <button type="submit">Login</button>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </section><!-- End Authentication Section -->
+
+</main>
+{% endblock %}

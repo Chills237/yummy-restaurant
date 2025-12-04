@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Book a Table{% endblock %}
+
+{% block content %}
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>Table Reservation</h2>
+            </div>
+        </div>
+    </div><!-- End Breadcrumbs -->
+
+    <!-- ======= Book A Table Section ======= -->
+    <section id="book-a-table" class="book-a-table">
+        <div class="container" data-aos="fade-up">
+
+            <div class="section-header">
+                <h2>Reservation</h2>
+                <p>Book <span>Your Stay</span> With Us</p>
+            </div>
+
+            <!-- Display Messages -->
+            {% if messages %}
+                <div class="alert-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row g-0">
+                
+                <div class="col-lg-4 reservation-img" style="background-image: url({% static 'img/reservation.jpg' %});" data-aos="zoom-out" data-aos-delay="200"></div>
+
+                <div class="col-lg-8 d-flex align-items-center reservation-form-bg">
+                    <form action="{% url 'book_table' %}" method="post" role="form" class="php-email-form" data-aos="fade-up" data-aos-delay="100">
+                        {% csrf_token %}
+                        <div class="row gy-4">
+                            <div class="col-lg-4 col-md-6">
+                                {{ form.name }}
+                                {% for error in form.name.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                {{ form.email }}
+                                {% for error in form.email.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                {{ form.phone }}
+                                {% for error in form.phone.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                {{ form.date }}
+                                {% for error in form.date.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                {{ form.time }}
+                                {% for error in form.time.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                {{ form.people }}
+                                {% for error in form.people.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="form-group mt-3">
+                            {{ form.message }}
+                        </div>
+                        <div class="text-center">
+                            <button type="submit">Book a Table</button>
+                        </div>
+                    </form>
+                </div><!-- End Reservation Form -->
+
+            </div>
+
+        </div>
+    </section><!-- End Book A Table Section -->
+
+</main>
+{% endblock %}

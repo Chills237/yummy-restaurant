@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Our Chefs{% endblock %}
+
+{% block content %}
+<main id="main">
+  
+  <!-- Page Title -->
+  <div class="page-title">
+    <div class="container">
+      <h1>Our Chefs</h1>
+      <nav class="breadcrumbs">
+        <ol>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li class="current">Chefs</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+  <!-- End Page Title -->
+
+  <!-- Chefs Section -->
+  <section id="chefs" class="chefs section">
+    <div class="container">
+      <div class="row gy-4">
+        
+        {% for chef in chefs %}
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="team-member">
+            <div class="member-img">
+              <img src="{{ chef.photo.url }}" class="img-fluid" alt="{{ chef.name }}">
+              <div class="social">
+                {% if chef.twitter %}<a href="{{ chef.twitter }}" target="_blank"><i class="bi bi-twitter"></i></a>{% endif %}
+                {% if chef.facebook %}<a href="{{ chef.facebook }}" target="_blank"><i class="bi bi-facebook"></i></a>{% endif %}
+                {% if chef.instagram %}<a href="{{ chef.instagram }}" target="_blank"><i class="bi bi-instagram"></i></a>{% endif %}
+                {% if chef.linkedin %}<a href="{{ chef.linkedin }}" target="_blank"><i class="bi bi-linkedin"></i></a>{% endif %}
+              </div>
+            </div>
+            <div class="member-info">
+              <h4>{{ chef.name }}</h4>
+              <span>{{ chef.title }}</span>
+              <p>{{ chef.bio|truncatewords:20 }}</p>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+          <p class="lead">No chefs available at the moment.</p>
+        </div>
+        {% endfor %}
+        
+      </div>
+    </div>
+  </section>
+  <!-- End Chefs Section -->
+
+</main>
+{% endblock %}

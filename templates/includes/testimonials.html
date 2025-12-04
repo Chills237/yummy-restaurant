@@ -1,0 +1,54 @@
+{% load static %}
+<section id="testimonials" class="testimonials section-bg">
+    <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+            <h2>Testimonials</h2>
+            <p>What Are They <span>Saying About Us</span></p>
+        </div>
+
+        <div class="slides-1 swiper" data-aos="fade-up" data-aos-delay="100">
+            <div class="swiper-wrapper">
+                
+                {% for testimonial in testimonials %}
+                <div class="swiper-slide">
+                    <div class="testimonial-item">
+                        <div class="row gy-4 justify-content-center">
+                            <div class="col-lg-6">
+                                <div class="testimonial-content">
+                                    <p>
+                                        <i class="bi bi-quote quote-icon-left"></i>
+                                        {{ testimonial.quote }}
+                                        <i class="bi bi-quote quote-icon-right"></i>
+                                    </p>
+                                    <h3>{{ testimonial.name }}</h3>
+                                    <h4>{{ testimonial.profession }}</h4>
+                                    <div class="stars">
+                                        {% for i in "12345"|make_list %}
+                                            {% if forloop.counter <= testimonial.rating %}
+                                                <i class="bi bi-star-fill"></i>
+                                            {% else %}
+                                                <i class="bi bi-star"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 text-center">
+                                <img src="{% if testimonial.image %}{{ testimonial.image.url }}{% else %}{% static 'img/testimonials/testimonials-1.jpg' %}{% endif %}" class="img-fluid testimonial-img" alt="{{ testimonial.name }}">
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End testimonial item -->
+                {% empty %}
+                <div class="swiper-slide text-center p-5">
+                    <p class="lead text-muted">No testimonials available yet.</p>
+                </div>
+                {% endfor %}
+
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+    </div>
+</section>

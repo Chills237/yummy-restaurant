@@ -1,0 +1,40 @@
+{% load static %}
+<section id="chefs" class="chefs section-bg">
+    <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+            <h2>Chefs</h2>
+            <p>Our <span>Professional</span> Chefs</p>
+        </div>
+
+        <div class="row gy-4">
+            
+            {% for chef in chefs %}
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+                <div class="chef-item">
+                    <div class="member-img">
+                        <img src="{% if chef.image %}{{ chef.image.url }}{% else %}{% static 'img/chefs/chefs-1.jpg' %}{% endif %}" class="img-fluid" alt="{{ chef.name }}">
+                        <div class="social">
+                            {% if chef.twitter_url %}<a href="{{ chef.twitter_url }}" target="_blank"><i class="bi bi-twitter"></i></a>{% endif %}
+                            {% if chef.facebook_url %}<a href="{{ chef.facebook_url }}" target="_blank"><i class="bi bi-facebook"></i></a>{% endif %}
+                            {% if chef.instagram_url %}<a href="{{ chef.instagram_url }}" target="_blank"><i class="bi bi-instagram"></i></a>{% endif %}
+                            {% if chef.linkedin_url %}<a href="{{ chef.linkedin_url }}" target="_blank"><i class="bi bi-linkedin"></i></a>{% endif %}
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h4>{{ chef.name }}</h4>
+                        <span>{{ chef.title }}</span>
+                        <p>{{ chef.description|default:"A talented chef dedicated to culinary excellence."|truncatechars:100 }}</p>
+                    </div>
+                </div>
+            </div><!-- End Chefs Item -->
+            {% empty %}
+            <div class="col-lg-12 text-center py-5">
+                <p class="lead text-muted">No chefs are currently listed.</p>
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>

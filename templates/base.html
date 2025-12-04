@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Yummy Restaurant - {% block title %}Delicious Food{% endblock %}</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'img/favicon.png' %}" rel="icon">
+  <link href="{% static 'img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'css/main.css' %}" rel="stylesheet">
+  
+  <!-- Custom CSS for navbar fixes -->
+  <style>
+    /* EMERGENCY FIX - Override hidden navbar */
+    #navbar,
+    .navbar {
+        visibility: visible !important;
+        display: block !important;
+        opacity: 1 !important;
+    }
+    
+    #navbar ul,
+    .navbar ul {
+        visibility: visible !important;
+        display: flex !important;
+        opacity: 1 !important;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    #navbar li,
+    .navbar li {
+        visibility: visible !important;
+        display: block !important;
+        padding: 0 15px !important;
+    }
+    
+    #navbar a,
+    .navbar a {
+        visibility: visible !important;
+        display: inline-block !important;
+        color: #212529 !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        padding: 8px 0 !important;
+        opacity: 1 !important;
+    }
+    
+    #navbar a:hover,
+    .navbar a:hover {
+        color: #ce1212 !important;
+    }
+
+    /* Fix navbar spacing and layout */
+    body {
+        padding-top: 130px;
+    }
+    
+    #header {
+        padding: 15px 0;
+        background: #fff;
+        box-shadow: 0px 0px 14px 0px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Make header more compact when scrolled */
+    #header.header-scrolled {
+        padding: 12px 0;
+        background: rgba(255, 255, 255, 0.98);
+    }
+    
+    /* Mobile responsive */
+    @media (max-width: 1279px) {
+        body {
+            padding-top: 100px;
+        }
+        
+        #header {
+            padding: 12px 0;
+        }
+        
+        .mobile-nav-active #navbar a {
+            color: #ffffff !important;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+  <!-- ======= Header / Navbar ======= -->
+  {% include 'includes/navbar.html' %}
+  <!-- End Header -->
+
+  <!-- Main Content Block -->
+  {% block content %}
+  {% endblock %}
+
+  <!-- ======= Footer ======= -->
+  {% include 'includes/footer.html' %}
+  <!-- End Footer -->
+  
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'js/main.js' %}"></script>
+
+  <!-- Mobile Navigation Toggle Script -->
+  <script>
+    // Mobile nav toggle for Yummy template
+    document.addEventListener("DOMContentLoaded", function () {
+      const mobileNavToggleBtn = document.querySelector(".mobile-nav-toggle");
+
+      if (mobileNavToggleBtn) {
+        mobileNavToggleBtn.addEventListener("click", function () {
+          document.body.classList.toggle("mobile-nav-active");
+          this.classList.toggle("bi-list");
+          this.classList.toggle("bi-x");
+        });
+      }
+
+      // Close mobile menu when clicking on any nav link
+      document.querySelectorAll("#navbar a").forEach(link => {
+        link.addEventListener("click", () => {
+          document.body.classList.remove("mobile-nav-active");
+          mobileNavToggleBtn?.classList.add("bi-list");
+          mobileNavToggleBtn?.classList.remove("bi-x");
+        });
+      });
+
+      // Add header-scrolled class when scrolling
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('#header');
+        if (window.scrollY > 100) {
+          header.classList.add('header-scrolled');
+        } else {
+          header.classList.remove('header-scrolled');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

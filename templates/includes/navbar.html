@@ -1,0 +1,39 @@
+{% load static %}
+<header id="header" class="header fixed-top d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
+
+      <a href="{% url 'home' %}" class="logo d-flex align-items-center me-auto me-lg-0">
+        <!-- Uncomment the line below if you also want to use an image logo -->
+        <img src="{% static 'img/logo.jpg' %}" alt=""> 
+        <h1>Yummy<span></span></h1>
+      </a>
+
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a href="{% url 'home' %}" class="nav-link scrollto">Home</a></li>
+        <li><a href="{% url 'about' %}" class="nav-link scrollto">About</a></li>
+        <li><a href="{% url 'menu' %}" class="nav-link scrollto">Menu</a></li>
+        <li><a href="{% url 'chefs_list' %}" class="nav-link scrollto">Chefs</a></li>
+        <li><a href="{% url 'gallery' %}" class="nav-link scrollto">Gallery</a></li>
+        <li><a href="{% url 'contact' %}" class="nav-link scrollto">Contact</a></li>
+
+          {% if user.is_authenticated %}
+          <li class="dropdown"><a href="#"><span>My Account</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="{% url 'profile' %}">Profile & Settings</a></li>
+              <li><a href="{% url 'my_bookings' %}">My Bookings</a></li>
+              <li><a href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+          </li>
+        {% else %}
+          <li><a href="{% url 'login' %}">Login</a></li>
+          <li><a href="{% url 'register' %}">Register</a></li>
+        {% endif %}
+      </ul>
+      <i class="bi bi-list mobile-nav-toggle"></i>   <!-- Only one icon needed -->
+    </nav>
+    
+      <a class="btn-book-a-table scrollto" href="{% url 'book_table' %}">Book a Table</a>
+
+    </div>
+</header>

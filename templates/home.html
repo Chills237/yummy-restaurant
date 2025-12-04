@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<main id="main">
+
+  <!-- ======= Hero Section (Home) ======= -->
+  <section id="hero" class="hero d-flex align-items-center section-bg">
+    <div class="container">
+      <div class="row justify-content-between gy-5">
+        <div class="col-lg-5 order-2 order-lg-1 d-flex flex-column justify-content-center align-items-center align-items-lg-start text-center text-lg-start">
+          <h2 data-aos="fade-up">Enjoy Your Healthy<br>Delicious Food</h2>
+          <p data-aos="fade-up" data-aos-delay="100">Discover the vibrant flavors of Kenya right here at Yummy Restaurant! Every dish is prepared fresh daily using premium local ingredients. From perfectly seasoned grills to aromatic rice dishes and traditional favorites, we bring you authentic tastes that warm the soul. Join us for an unforgettable dining experience.</p>
+          <div class="d-flex flex-column flex-md-row align-items-center gap-3" data-aos="fade-up" data-aos-delay="200">
+              <a href="{% url 'book_table' %}" class="btn-book-a-table">Book a Table</a>
+  
+             <a href="https://www.youtube.com/embed/B0Tpkjt7LqU?si=WpUNmQK8cyh6si1P" 
+            class="glightbox btn-watch-video d-flex align-items-center" 
+              data-gallery="video">
+              <i class="bi bi-play-circle"></i>
+              <span>Watch Video</span>
+              </a>
+            </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2 text-center text-lg-start">
+          <!-- Placeholder image for the hero section -->
+          <img src="{% static 'img/hero-img.jpg' %}" class="img-fluid" alt="" data-aos="zoom-out" data-aos-delay="300">
+        </div>
+      </div>
+    </div>
+  </section><!-- End Hero Section -->
+
+  <!-- ======= About Section ======= -->
+  {% include 'includes/about.html' %}
+  <!-- End About Section -->
+
+  <!-- ======= Why Us Section ======= -->
+  <section id="why-us" class="why-us section-bg">
+    <div class="container" data-aos="fade-up">
+
+      <div class="row gy-4">
+
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="why-box">
+            <h3>Why Choose Yummy?</h3>
+            <p>
+              At Yummy Restaurant, we're passionate about delivering authentic Kenyan cuisine with exceptional service. Our commitment to quality ingredients, traditional recipes, and warm hospitality sets us apart. Every dish is prepared fresh, every guest is treated like family, and every meal is an experience to remember.
+            </p>
+            <div class="text-center">
+              <a href="#" class="more-btn">Learn More <i class="bx bx-chevron-right"></i></a>
+            </div>
+          </div>
+        </div><!-- End Why Box -->
+
+        <div class="col-lg-8 d-flex align-items-center">
+          <div class="row gy-4">
+
+            <div class="col-xl-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                <i class="bi bi-clipboard-data"></i>
+                <h4>Fresh Local Ingredients</h4>
+                <p>We source our ingredients daily from trusted local farmers and suppliers across Kenya. From farm-fresh vegetables to premium meats, quality is never compromised. Supporting local means fresher food and stronger communities.</p>
+              </div>
+            </div><!-- End Icon Box -->
+
+            <div class="col-xl-4" data-aos="fade-up" data-aos-delay="300">
+              <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                <i class="bi bi-gem"></i>
+                <h4>Authentic Kenyan Flavors</h4>
+                <p>Our chefs bring generations of culinary expertise to every dish. Whether it's perfectly grilled nyama choma, aromatic pilau, or traditional coastal cuisine, we honor Kenya's rich food heritage while adding our own creative touch.</p>
+              </div>
+            </div><!-- End Icon Box -->
+
+            <div class="col-xl-4" data-aos="fade-up" data-aos-delay="400">
+              <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+                <i class="bi bi-inboxes"></i>
+                <h4>Memorable Dining Experience</h4>
+                <p>From the moment you walk in, you'll feel the warmth of Kenyan hospitality. Our welcoming atmosphere, attentive service, and beautiful setting make every visit special—whether it's a family gathering, romantic dinner, or business lunch.</p>
+              </div>
+            </div><!-- End Icon Box -->
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section><!-- End Why Us Section -->
+
+  <!-- ======= Menu Section (Featured Dishes) ======= -->
+  <section id="menu" class="menu">
+    <div class="container" data-aos="fade-up">
+
+      <div class="section-header">
+        <h2>Our Menu</h2>
+        <p>Check Our <span>Featured Dishes</span></p>
+      </div>
+
+      <div class="row gy-5">
+
+        {% for dish in featured_dishes %}
+        <div class="col-lg-4 menu-item">
+          <a href="{{ dish.image.url }}" class="glightbox"><img src="{{ dish.image.url }}" class="menu-img img-fluid" alt="{{ dish.name }}"></a>
+          <h4>{{ dish.name }}</h4>
+          <p class="ingredients">
+            {{ dish.description|truncatechars:70 }}
+          </p>
+          <p class="price">
+            ${{ dish.price }}
+          </p>
+        </div><!-- Menu Item -->
+        {% empty %}
+        <div class="col-lg-12 text-center">
+            <p class="lead text-muted">No featured dishes available. Please add some via the Admin panel.</p>
+        </div>
+        {% endfor %}
+
+      </div>
+
+    </div>
+  </section><!-- End Menu Section -->
+
+  <!-- ======= Testimonials Section (Include) ======= -->
+  {% include 'includes/testimonials.html' with testimonials=testimonials %}
+  <!-- End Testimonials Section -->
+
+  <!-- ======= Chefs Section (Include) ======= -->
+  {% include 'includes/chefs.html' with chefs=chefs %}
+  <!-- End Chefs Section -->
+
+  <!-- ======= Gallery Section (Include) ======= -->
+  {% include 'includes/gallery.html' %}
+  <!-- End Gallery Section -->
+
+  <!-- ======= Contact Section (Include) ======= -->
+  {% include 'includes/contact.html' %}
+  <!-- End Contact Section -->
+
+</main><!-- End #main -->
+{% endblock %}
